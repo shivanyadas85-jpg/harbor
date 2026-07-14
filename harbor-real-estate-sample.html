@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harbor Real Estate Broker LLC</title>
+<meta name="description" content="Harbor Real Estate Broker LLC — buy, sell, and invest with a consultant who knows the coastline. Book a consultation today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0F2B3D;
+    --navy-deep: #0A1E2B;
+    --slate: #16374C;
+    --cream: #F5F1E8;
+    --brass: #C89B4A;
+    --brass-dim: #a3803b;
+    --stone: #7C93A3;
+    --buoy: #C1443A;
+    --line: rgba(245,241,232,0.12);
+    --radius: 4px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Work Sans', sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+  img,svg{display:block; max-width:100%;}
+  .mono{font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color: var(--brass);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--brass);}
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  /* NAV */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:20px 0;
+    transition: background 0.3s ease, padding 0.3s ease, box-shadow .3s ease;
+  }
+  header.scrolled{ background: rgba(10,30,43,0.94); backdrop-filter: blur(8px); padding:14px 0; box-shadow:0 1px 0 var(--line);}
+  nav{display:flex; align-items:center; justify-content:space-between;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Fraunces', serif; font-size:1.25rem; font-weight:600; color:var(--cream);}
+  .logo .mark{width:30px;height:30px;flex-shrink:0;}
+  .navlinks{display:flex; align-items:center; gap:36px;}
+  .navlinks a{color: var(--cream); font-size:0.92rem; opacity:0.85; transition:opacity .2s;}
+  .navlinks a:hover{opacity:1;}
+  .navlinks .login-btn{
+    border:1px solid rgba(245,241,232,0.35);
+    padding:9px 20px; border-radius:var(--radius);
+    font-size:0.85rem; opacity:1;
+  }
+  .navlinks .login-btn:hover{ border-color: var(--brass); color: var(--brass);}
+  .navburger{display:none;}
+
+  /* HERO */
+  .hero{
+    background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 62%, var(--navy) 100%);
+    color: var(--cream);
+    padding: 176px 0 0;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap:40px; align-items:center;
+    padding-bottom:80px;
+  }
+  .rating-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background: rgba(245,241,232,0.06);
+    border:1px solid var(--line);
+    padding:7px 14px; border-radius:100px;
+    font-size:0.82rem; margin-bottom:28px;
+  }
+  .rating-badge .stars{color: var(--brass); letter-spacing:1px;}
+  h1.headline{
+    font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+    line-height:1.06;
+    max-width: 12ch;
+    margin-bottom:22px;
+  }
+  h1.headline em{font-style:italic; color: var(--brass);}
+  .hero-sub{
+    font-size:1.05rem; color: rgba(245,241,232,0.72);
+    max-width:46ch; margin-bottom:36px;
+  }
+  .cta-row{display:flex; gap:14px; align-items:center; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px; border-radius:var(--radius);
+    font-size:0.92rem; font-weight:600; cursor:pointer;
+    border:1px solid transparent; transition: all .2s ease;
+  }
+  .btn-primary{background: var(--brass); color: var(--navy-deep);}
+  .btn-primary:hover{background:#dcae5c;}
+  .btn-ghost{border-color: rgba(245,241,232,0.3); color:var(--cream);}
+  .btn-ghost:hover{border-color:var(--cream);}
+
+  .hero-art{position:relative;}
+  .hero-art svg{width:100%; height:auto;}
+
+  /* TIDE LINE — signature divider */
+  .tideline{width:100%; display:block; position:relative; z-index:2;}
+  .tideline path.wave{fill:none; stroke: var(--brass); stroke-width:1.4; opacity:0.55;}
+  .tideline .tick text{fill: var(--stone); font-family:'IBM Plex Mono',monospace; font-size:9px;}
+  .tideline .tick line{stroke: var(--stone); stroke-width:1; opacity:0.4;}
+  section.on-dark .tideline path.wave{opacity:0.4;}
+
+  /* STATS */
+  .stats-bar{
+    background: var(--navy-deep); color:var(--cream);
+    padding: 0 0 64px;
+  }
+  .stats-row{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background: var(--line);
+    border:1px solid var(--line);
+    border-radius: var(--radius);
+    overflow:hidden;
+  }
+  .stat{background: var(--navy-deep); padding:28px 24px;}
+  .stat .num{font-family:'Fraunces',serif; font-size:2.1rem; color:var(--brass);}
+  .stat .label{font-family:'IBM Plex Mono',monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--stone); margin-top:6px;}
+
+  /* SECTION GENERIC */
+  section{padding: 96px 0;}
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(1.9rem,3vw,2.6rem); margin-bottom:16px;}
+  .section-head p{color:#4b6072; font-size:1.02rem; max-width:52ch;}
+
+  /* SERVICES */
+  .services-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px;}
+  .service-card{
+    border:1px solid rgba(15,43,61,0.12);
+    border-radius:var(--radius);
+    padding:32px 26px;
+    background:#fff;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .service-card:hover{transform:translateY(-4px); box-shadow:0 14px 30px rgba(15,43,61,0.08);}
+  .service-card .icon{width:38px; height:38px; margin-bottom:22px; color:var(--brass);}
+  .service-card h3{font-size:1.12rem; margin-bottom:10px; color:var(--navy);}
+  .service-card p{font-size:0.92rem; color:#5c7080;}
+
+  /* BOOKING */
+  .booking-section{background: var(--slate); color:var(--cream);}
+  .booking-grid{display:grid; grid-template-columns: 1fr 0.85fr; gap:60px; align-items:start;}
+  .steps{list-style:none; counter-reset:step;}
+  .steps li{
+    counter-increment:step;
+    display:flex; gap:16px; padding:20px 0; border-top:1px solid var(--line);
+  }
+  .steps li:last-child{border-bottom:1px solid var(--line);}
+  .steps li::before{
+    content: counter(step,decimal-leading-zero);
+    font-family:'IBM Plex Mono',monospace; color:var(--brass); font-size:0.85rem; flex-shrink:0; padding-top:2px;
+  }
+  .steps h4{font-size:1rem; margin-bottom:4px; font-family:'Work Sans',sans-serif; font-weight:600;}
+  .steps p{font-size:0.88rem; color: var(--stone);}
+
+  form.card-form{
+    background: var(--navy-deep);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px;
+  }
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .field{margin-bottom:16px;}
+  .field label{
+    display:block; font-family:'IBM Plex Mono',monospace; font-size:0.68rem;
+    text-transform:uppercase; letter-spacing:0.08em; color:var(--stone); margin-bottom:7px;
+  }
+  .field input, .field select, .field textarea{
+    width:100%; background: rgba(245,241,232,0.04);
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:11px 13px; color:var(--cream); font-family:'Work Sans',sans-serif; font-size:0.92rem;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:2px solid var(--brass); outline-offset:1px; border-color:transparent;
+  }
+  .field textarea{resize:vertical; min-height:80px;}
+  .form-note{font-size:0.78rem; color:var(--stone); margin-top:14px;}
+
+  /* CONTACT + WHATSAPP */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .contact-card{
+    border:1px solid rgba(15,43,61,0.12); border-radius:var(--radius);
+    padding:34px; background:#fff;
+  }
+  .whatsapp-card{background: #16374C; color:var(--cream); display:flex; flex-direction:column; justify-content:space-between;}
+  .whatsapp-card h3{color:var(--cream); margin-bottom:10px;}
+  .whatsapp-card p{color:var(--stone); font-size:0.92rem; margin-bottom:26px;}
+  .wa-btn{
+    display:inline-flex; align-items:center; gap:10px; background:#25D366; color:#0A1E2B;
+    padding:13px 22px; border-radius:var(--radius); font-weight:700; font-size:0.9rem; width:fit-content;
+  }
+  .wa-btn svg{width:18px; height:18px;}
+  .contact-card h3{margin-bottom:18px; color:var(--navy);}
+
+  /* MAP */
+  .map-section{padding-top:0;}
+  .map-grid{display:grid; grid-template-columns:0.8fr 1.2fr; gap:24px; align-items:stretch;}
+  .office-card{
+    background: var(--cream); border:1px solid rgba(15,43,61,0.12); border-radius:var(--radius);
+    padding:30px; display:flex; flex-direction:column; gap:18px; justify-content:center;
+  }
+  .office-card .row{display:flex; gap:12px; font-size:0.9rem;}
+  .office-card .row .k{font-family:'IBM Plex Mono',monospace; font-size:0.68rem; text-transform:uppercase; color:var(--brass-dim); width:80px; flex-shrink:0; padding-top:2px;}
+  .map-embed{border-radius:var(--radius); overflow:hidden; border:1px solid rgba(15,43,61,0.12); min-height:340px;}
+  .map-embed iframe{width:100%; height:100%; min-height:340px; border:0; filter: grayscale(0.15) contrast(1.05);}
+
+  /* DASHBOARD PREVIEW */
+  .dash-section{background: var(--navy-deep); color:var(--cream);}
+  .dash-preview{
+    display:grid; grid-template-columns: 220px 1fr; gap:0;
+    border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;
+    background: var(--navy);
+  }
+  .dash-side{background: var(--navy-deep); padding:22px 18px; border-right:1px solid var(--line);}
+  .dash-side .item{
+    font-size:0.85rem; padding:10px 12px; border-radius:var(--radius); color:var(--stone); margin-bottom:4px;
+  }
+  .dash-side .item.active{background: rgba(200,155,74,0.14); color:var(--brass);}
+  .dash-main{padding:26px;}
+  .dash-topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:22px;}
+  .dash-topbar h4{font-family:'Work Sans'; font-size:1rem; font-weight:600;}
+  .dash-cards{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:20px;}
+  .dash-card{background: var(--navy-deep); border:1px solid var(--line); border-radius:var(--radius); padding:16px;}
+  .dash-card .k{font-family:'IBM Plex Mono',monospace; font-size:0.65rem; color:var(--stone); text-transform:uppercase;}
+  .dash-card .v{font-family:'Fraunces',serif; font-size:1.5rem; color:var(--brass); margin-top:6px;}
+  .dash-table{border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  .dash-row{display:grid; grid-template-columns:2fr 1fr 1fr 1fr; padding:11px 14px; font-size:0.82rem; border-top:1px solid var(--line);}
+  .dash-row:first-child{border-top:none; color:var(--stone); font-family:'IBM Plex Mono',monospace; font-size:0.68rem; text-transform:uppercase;}
+  .dash-note{
+    margin-top:20px; font-size:0.82rem; color:var(--stone);
+    border-left:2px solid var(--brass); padding-left:14px;
+  }
+
+  footer{background: var(--navy-deep); color: var(--stone); padding:56px 0 30px;}
+  .footer-top{display:flex; justify-content:space-between; flex-wrap:wrap; gap:40px; padding-bottom:36px; border-bottom:1px solid var(--line);}
+  .footer-logo{font-family:'Fraunces',serif; color:var(--cream); font-size:1.2rem; margin-bottom:10px;}
+  .footer-cols{display:flex; gap:60px;}
+  .footer-col h5{font-family:'IBM Plex Mono',monospace; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--brass-dim); margin-bottom:14px;}
+  .footer-col a{display:block; font-size:0.88rem; margin-bottom:10px; color:var(--stone);}
+  .footer-col a:hover{color:var(--cream);}
+  .footer-bottom{padding-top:24px; display:flex; justify-content:space-between; font-size:0.78rem;}
+
+  /* Fixed WhatsApp floating button */
+  .float-wa{
+    position:fixed; bottom:24px; right:24px; z-index:99;
+    background:#25D366; width:54px; height:54px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.25);
+  }
+  .float-wa svg{width:26px; height:26px;}
+
+  @media (max-width: 860px){
+    .navlinks{display:none;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-art{order:-1;}
+    .stats-row{grid-template-columns:repeat(2,1fr);}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .booking-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .map-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .dash-preview{grid-template-columns:1fr;}
+    .dash-side{display:none;}
+    .dash-cards{grid-template-columns:1fr;}
+    .dash-row{grid-template-columns:1.4fr 1fr 1fr;}
+    .dash-row span:nth-child(4){display:none;}
+    .footer-top{flex-direction:column;}
+    .footer-cols{gap:32px;}
+    section{padding:64px 0;}
+    .wrap{padding:0 20px;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav class="wrap">
+    <a href="#top" class="logo">
+      <svg class="mark" viewBox="0 0 32 32" fill="none"><path d="M16 2L16 20" stroke="#C89B4A" stroke-width="1.6"/><path d="M4 20C4 20 9 26 16 26C23 26 28 20 28 20" stroke="#F5F1E8" stroke-width="1.6"/><circle cx="16" cy="8" r="3" stroke="#C89B4A" stroke-width="1.6"/><path d="M2 26H30" stroke="#7C93A3" stroke-width="1.2" stroke-dasharray="1 3"/></svg>
+      Harbor
+    </a>
+    <div class="navlinks">
+      <a href="#services">Services</a>
+      <a href="#book">Book</a>
+      <a href="#contact">Contact</a>
+      <a href="#map">Office</a>
+      <a href="#dashboard" class="login-btn">Client Login</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero on-dark" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="rating-badge">
+        <span class="stars">★★★★★</span>
+        <span>4.7 · 2,400 client reviews</span>
+      </div>
+      <h1 class="headline">Real estate,<br>read like a <em>tide chart.</em></h1>
+      <p class="hero-sub">Harbor Real Estate Broker LLC guides buyers, sellers, and investors with the same discipline a captain reads the water — before you commit, you'll know exactly what's ahead.</p>
+      <div class="cta-row">
+        <a href="#book" class="btn btn-primary">Book a Consultation</a>
+        <a href="#services" class="btn btn-ghost">Explore Services</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 480 420" fill="none">
+        <line x1="0" y1="300" x2="480" y2="300" stroke="#1E4359" stroke-width="1"/>
+        <rect x="60" y="160" width="30" height="140" fill="#16374C" stroke="#2A5772" stroke-width="1"/>
+        <rect x="100" y="120" width="34" height="180" fill="#16374C" stroke="#2A5772" stroke-width="1"/>
+        <rect x="145" y="190" width="26" height="110" fill="#16374C" stroke="#2A5772" stroke-width="1"/>
+        <rect x="330" y="140" width="30" height="160" fill="#16374C" stroke="#2A5772" stroke-width="1"/>
+        <rect x="365" y="100" width="34" height="200" fill="#16374C" stroke="#2A5772" stroke-width="1"/>
+        <rect x="405" y="175" width="26" height="125" fill="#16374C" stroke="#2A5772" stroke-width="1"/>
+        <g stroke="#C89B4A" stroke-width="1.4" opacity="0.85">
+          <line x1="240" y1="60" x2="240" y2="300"/>
+          <line x1="200" y1="90" x2="280" y2="90"/>
+        </g>
+        <circle cx="240" cy="60" r="5" fill="#C89B4A"/>
+        <path d="M40 320 Q 100 305 160 320 T 280 320 T 400 320 T 480 320" stroke="#C89B4A" stroke-width="1.2" fill="none" opacity="0.5"/>
+        <path d="M20 340 Q 90 322 160 340 T 300 340 T 460 340" stroke="#7C93A3" stroke-width="1" fill="none" opacity="0.4"/>
+        <text x="248" y="55" fill="#7C93A3" font-family="IBM Plex Mono" font-size="10">EST. VALUE</text>
+      </svg>
+    </div>
+  </div>
+
+  <svg class="tideline" viewBox="0 0 1200 60" preserveAspectRatio="none">
+    <path class="wave" d="M0 30 C 100 10, 200 50, 300 30 S 500 10, 600 30 S 800 50, 900 30 S 1100 10, 1200 30" />
+    <g class="tick"><line x1="150" y1="20" x2="150" y2="40"/><text x="140" y="16">04:12</text></g>
+    <g class="tick"><line x1="600" y1="20" x2="600" y2="40"/><text x="590" y="16">10:47</text></g>
+    <g class="tick"><line x1="1000" y1="20" x2="1000" y2="40"/><text x="990" y="16">16:03</text></g>
+  </svg>
+</section>
+
+<div class="stats-bar">
+  <div class="wrap">
+    <div class="stats-row">
+      <div class="stat"><div class="num">312</div><div class="label">Properties Closed</div></div>
+      <div class="stat"><div class="num">18 yrs</div><div class="label">On This Coastline</div></div>
+      <div class="stat"><div class="num">4.7 / 5</div><div class="label">Client Rating</div></div>
+      <div class="stat"><div class="num">&lt;24h</div><div class="label">Avg. Response Time</div></div>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What we do</div>
+      <h2>Four ways we get you to the other side of the deal.</h2>
+      <p>Whichever direction you're moving in the market, Harbor gives you a fixed point to navigate from.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>
+        <h3>Buy</h3>
+        <p>Curated shortlists, private showings, and offer strategy built around comparable closings — not asking price.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <h3>Sell</h3>
+        <p>Pricing grounded in live absorption data, staging guidance, and a marketing plan that reaches serious buyers first.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 4 5-8"/></svg>
+        <h3>Invest</h3>
+        <p>Yield analysis, rental comps, and off-market leads for buyers building a portfolio along the coast.</p>
+      </div>
+      <div class="service-card">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/><path d="M9 12h.01M15 12h.01"/></svg>
+        <h3>Manage</h3>
+        <p>Tenant placement, maintenance coordination, and monthly statements for owners who'd rather not be on call.</p>
+      </div>
+    </div>
+  </div>
+
+  <svg class="tideline" viewBox="0 0 1200 60" preserveAspectRatio="none" style="margin-top:80px;">
+    <path class="wave" d="M0 30 C 120 50, 220 10, 340 30 S 540 50, 660 30 S 860 10, 980 30 S 1160 50, 1200 30" stroke="#0F2B3D"/>
+  </svg>
+</section>
+
+<section class="booking-section" id="book">
+  <div class="wrap booking-grid">
+    <div>
+      <div class="eyebrow">Book a consultation</div>
+      <h2 style="color:var(--cream); font-size:2.1rem; margin-bottom:24px;">Three steps, one conversation, no pressure.</h2>
+      <ul class="steps">
+        <li>
+          <div>
+            <h4>Tell us what you're navigating</h4>
+            <p>Buying, selling, or investing — pick a slot and share the basics on the form.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h4>We confirm within 24 hours</h4>
+            <p>A consultant reviews your details and confirms the meeting by phone or WhatsApp.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h4>Meet — in person or on a call</h4>
+            <p>30 minutes, no obligation. You leave with a written plan either way.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <form class="card-form" onsubmit="return handleBooking(event)">
+      <div class="form-row">
+        <div class="field">
+          <label for="fname">Full name</label>
+          <input id="fname" type="text" placeholder="Jordan Reyes" required>
+        </div>
+        <div class="field">
+          <label for="fphone">Phone</label>
+          <input id="fphone" type="tel" placeholder="+1 (555) 010-2222" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="finterest">I'm looking to</label>
+        <select id="finterest">
+          <option>Buy a property</option>
+          <option>Sell a property</option>
+          <option>Invest in property</option>
+          <option>Get property managed</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="fdate">Preferred date</label>
+          <input id="fdate" type="date">
+        </div>
+        <div class="field">
+          <label for="ftime">Preferred time</label>
+          <input id="ftime" type="time">
+        </div>
+      </div>
+      <div class="field">
+        <label for="fnotes">Notes (optional)</label>
+        <textarea id="fnotes" placeholder="Neighborhood, budget range, timeline…"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">Request Consultation</button>
+      <p class="form-note">This is a demo form — no data is sent. Wire it to your CRM or booking API to go live.</p>
+    </form>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Get in touch</div>
+      <h2>However you reach out, a person replies.</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card whatsapp-card">
+        <div>
+          <h3>Chat on WhatsApp</h3>
+          <p>Fastest way to reach a consultant directly — usually within the hour during business hours.</p>
+        </div>
+        <a class="wa-btn" href="https://wa.me/15550102222?text=Hi%20Harbor%2C%20I%27d%20like%20to%20talk%20about%20a%20property." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.51 3.62 1.4 5.12L2 22l5.12-1.5a9.87 9.87 0 0 0 4.92 1.31h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.02h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.11.91.91-3.03-.19-.31a8.13 8.13 0 0 1-1.25-4.36c0-4.5 3.66-8.16 8.17-8.16 4.5 0 8.16 3.66 8.16 8.16 0 4.5-3.66 8.11-8.2 8.11Zm4.48-6.12c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.78.95-.14.16-.28.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.44-1.35-1.68-.14-.24-.02-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42-.14-.01-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28Z"/></svg>
+          Message us on WhatsApp
+        </a>
+      </div>
+      <div class="contact-card">
+        <h3>Send a message</h3>
+        <form onsubmit="return handleContact(event)">
+          <div class="field">
+            <label for="cname" style="color:var(--brass-dim);">Name</label>
+            <input id="cname" type="text" style="background:#F9F7F2; border-color:rgba(15,43,61,0.15); color:var(--navy);" required>
+          </div>
+          <div class="field">
+            <label for="cemail" style="color:var(--brass-dim);">Email</label>
+            <input id="cemail" type="email" style="background:#F9F7F2; border-color:rgba(15,43,61,0.15); color:var(--navy);" required>
+          </div>
+          <div class="field">
+            <label for="cmsg" style="color:var(--brass-dim);">Message</label>
+            <textarea id="cmsg" style="background:#F9F7F2; border-color:rgba(15,43,61,0.15); color:var(--navy);" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-ghost" style="border-color:var(--navy); color:var(--navy); width:100%; justify-content:center;">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="map-section" id="map">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Visit the office</div>
+      <h2>Come by the harbor.</h2>
+    </div>
+    <div class="map-grid">
+      <div class="office-card">
+        <div class="row"><span class="k">Address</span><span>118 Harborfront Ave, Suite 4, Port Meridian</span></div>
+        <div class="row"><span class="k">Hours</span><span>Mon–Fri 9:00–18:00<br>Sat 10:00–14:00</span></div>
+        <div class="row"><span class="k">Phone</span><span>+1 (555) 010-2222</span></div>
+        <div class="row"><span class="k">Email</span><span>hello@harborrealestate.example</span></div>
+      </div>
+      <div class="map-embed">
+        <iframe src="https://www.google.com/maps?q=waterfront+office&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Office location map"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dash-section" id="dashboard">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Client login</div>
+      <h2 style="color:var(--cream);">A dashboard for everything after the handshake.</h2>
+      <p style="color:var(--stone);">Preview of the client portal — offers, documents, and payments in one place, once you're signed in.</p>
+    </div>
+    <div class="dash-preview">
+      <div class="dash-side">
+        <div class="item active">Overview</div>
+        <div class="item">My Properties</div>
+        <div class="item">Appointments</div>
+        <div class="item">Payments</div>
+        <div class="item">Documents</div>
+        <div class="item">Messages</div>
+      </div>
+      <div class="dash-main">
+        <div class="dash-topbar">
+          <h4>Welcome back, Jordan</h4>
+          <button class="btn btn-primary" style="padding:9px 16px; font-size:0.8rem;" onclick="alert('This is a demo — connect an auth provider to make this real.')">Sign In</button>
+        </div>
+        <div class="dash-cards">
+          <div class="dash-card"><div class="k">Active Offers</div><div class="v">2</div></div>
+          <div class="dash-card"><div class="k">Next Appt.</div><div class="v">Jul 18</div></div>
+          <div class="dash-card"><div class="k">Balance Due</div><div class="v">$1,200</div></div>
+        </div>
+        <div class="dash-table">
+          <div class="dash-row"><span>Property</span><span>Status</span><span>Offer</span><span>Updated</span></div>
+          <div class="dash-row"><span>14 Tidewater Ln</span><span>Under Review</span><span>$482,000</span><span>2d ago</span></div>
+          <div class="dash-row"><span>7 Anchor Court</span><span>Inspection</span><span>$610,000</span><span>5d ago</span></div>
+        </div>
+        <div class="dash-note">This panel is a static preview. A real build would connect login, payments, and admin tools via API — happy to help spec that out next.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Harbor</div>
+        <p style="max-width:32ch; font-size:0.88rem;">Harbor Real Estate Broker LLC — 118 Harborfront Ave, Port Meridian.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="#services">Services</a>
+          <a href="#book">Book</a>
+          <a href="#map">Office</a>
+        </div>
+        <div class="footer-col">
+          <h5>Client</h5>
+          <a href="#dashboard">Dashboard</a>
+          <a href="#contact">Support</a>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Harbor Real Estate Broker LLC. All rights reserved.</span>
+      <span class="mono">Demo build — sample content</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/15550102222" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.87.51 3.62 1.4 5.12L2 22l5.12-1.5a9.87 9.87 0 0 0 4.92 1.31h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm0 18.02h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.11.91.91-3.03-.19-.31a8.13 8.13 0 0 1-1.25-4.36c0-4.5 3.66-8.16 8.17-8.16 4.5 0 8.16 3.66 8.16 8.16 0 4.5-3.66 8.11-8.2 8.11Z"/></svg>
+</a>
+
+<script>
+  window.addEventListener('scroll', function(){
+    document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 40);
+  });
+  function handleBooking(e){
+    e.preventDefault();
+    alert('Demo only — this would send the booking to your CRM or booking API.');
+    return false;
+  }
+  function handleContact(e){
+    e.preventDefault();
+    alert('Demo only — this would send the message to your inbox or CRM.');
+    return false;
+  }
+</script>
+
+</body>
+</html>
